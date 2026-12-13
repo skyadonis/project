@@ -1,4 +1,3 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!doctype html>
 <html lang="vi">
 <head>
@@ -7,24 +6,24 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="claude:search" content="Timed English quiz about Thailand and ASEAN for Vietnamese grade 11 students. Ten multiple-choice questions cover Thailand's official name, currency, flag, area, Songkran festival, population, languages and religions. Royal blue and gold theme built for classroom projectors.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Be+Vietnam+Pro:wght@400;600;700;800;900&display=swap">
 <script src="https://cdn.tailwindcss.com/3.4.17"></script>
 <style>
 :root {
   /* Layout: one centred column; a fixed card-on-blue stage built for projectors. */
-  --blue: #1E3A8A;
-  --blue-deep: #15306F;
-  --red: #B91C1C;
-  --red-deep: #7F1D1D;
-  --gold: #F59E0B;
-  --gold-deep: #D97706;
-  --gold-pale: #FDE68A;
-  --card: #FFFDF9;
-  --ink: #1F2937;
-  --muted: #5B6472;
+  --blue: #3B3232;
+  --blue-deep: #241E1E;
+  --red: #8B2525;
+  --red-deep: #5E1A1A;
+  --gold: #D9A06F;
+  --gold-deep: #B9794A;
+  --gold-pale: #FFD3B8;
+  --card: #FBF5E8;
+  --ink: #3B3232;
+  --muted: #6F5F5C;
   --ok: #15803D;
   --ok-bg: #ECFDF5;
-  --bad: #B91C1C;
+  --bad: #8B2525;
   --bad-bg: #FEF2F2;
   --font: "Be Vietnam Pro", "Segoe UI", system-ui, -apple-system, sans-serif;
   color-scheme: light;
@@ -33,11 +32,10 @@
 html, body { margin: 0; }
 body {
   min-height: 100%;
-  background-color: var(--blue);
-  background-image:
-    radial-gradient(circle at 8% 0%, rgba(245,158,11,.20), transparent 38%),
-    radial-gradient(circle at 92% 100%, rgba(185,28,28,.30), transparent 42%);
-  color: #fff;
+  background-color: #FFD3B8;
+  background-image: linear-gradient(160deg, #FFD3B8 0%, #F4EAD6 65%, #F1E8D4 100%);
+  background-attachment: fixed;
+  color: var(--ink);
   font-family: var(--font);
   font-size: 16px;
   line-height: 1.5;
@@ -48,7 +46,7 @@ body::before {
   inset: 0 0 auto;
   height: env(safe-area-inset-top, 0px);
   z-index: 10;
-  background: var(--blue);
+  background: #FFD3B8;
 }
 .wrap {
   max-width: 1040px;
@@ -62,22 +60,23 @@ body::before {
 @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 
 h1, h2, h3 { text-wrap: balance; }
+h1, .rules-title, .res-score { font-family: "Anton", Impact, "Be Vietnam Pro", sans-serif; font-weight: 400; letter-spacing: .01em; }
 .hero { text-align: center; padding: 8px 8px 22px; }
 .kicker {
   letter-spacing: .18em;
   text-transform: uppercase;
   font-weight: 800;
-  color: var(--gold-pale);
+  color: var(--red);
   font-size: .85rem;
 }
 h1 {
   font-size: clamp(1.75rem, 4.6vw, 3.1rem);
-  font-weight: 900;
+  font-weight: 400;
   line-height: 1.12;
   margin: .35rem 0 .5rem;
 }
-h1 .par { display: block; font-size: .55em; color: var(--gold-pale); letter-spacing: .04em; margin-top: .2rem; }
-.sub { font-size: clamp(1rem, 2vw, 1.2rem); color: #DBEAFE; margin: 0; }
+h1 .par { display: block; font-size: .55em; color: var(--red); letter-spacing: .04em; margin-top: .2rem; }
+.sub { font-size: clamp(1rem, 2vw, 1.2rem); color: var(--muted); margin: 0; }
 
 .card {
   position: relative;
@@ -93,7 +92,7 @@ h1 .par { display: block; font-size: .55em; color: var(--gold-pale); letter-spac
   position: absolute;
   left: 0; top: 0; bottom: 0;
   width: 10px;
-  background: linear-gradient(to bottom, var(--red) 0 25%, #fff 25% 37%, var(--blue) 37% 63%, #fff 63% 75%, var(--red) 75%);
+  background: linear-gradient(to bottom, var(--red) 0 25%, #fff 25% 37%, #2B3A67 37% 63%, #fff 63% 75%, var(--red) 75%);
 }
 
 .rules-title { margin: 0 0 14px; font-size: clamp(1.25rem, 2.4vw, 1.6rem); font-weight: 900; color: var(--red-deep); }
@@ -134,24 +133,24 @@ h1 .par { display: block; font-size: .55em; color: var(--gold-pale); letter-spac
 .btn:hover:not(:disabled) { transform: translateY(-2px); filter: brightness(1.06); }
 .btn:disabled { opacity: .45; cursor: not-allowed; transform: none; }
 .btn:focus-visible, .opt:focus-visible, .env:focus-visible, .set-item input:focus-visible {
-  outline: 3px solid var(--gold-pale);
+  outline: 3px solid var(--red);
   outline-offset: 3px;
 }
 .btn-red { background: var(--red); box-shadow: 0 6px 0 var(--red-deep); }
 .btn-gold { background: linear-gradient(#FCD34D, var(--gold-deep)); color: #4A0D0D; box-shadow: 0 6px 0 #92400E; }
 .btn-blue { background: var(--blue); box-shadow: 0 6px 0 var(--blue-deep); }
-.btn-ghost { background: rgba(255,255,255,.12); border: 2px solid rgba(255,255,255,.55); }
+.btn-ghost { background: transparent; color: var(--ink); border: 2px solid var(--ink); }
 
 /* ---------- Quiz ---------- */
 .topbar { display: grid; grid-template-columns: 1fr auto; gap: 14px; align-items: center; margin-bottom: 16px; }
 .topbar > div:first-child { min-width: 0; }
 .prog-label { font-weight: 800; font-size: 1.1rem; }
-.bar { height: 12px; background: rgba(255,255,255,.22); border-radius: 999px; overflow: hidden; margin-top: 8px; }
-.bar > span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--gold), #FCD34D); transition: width .4s ease; }
+.bar { height: 12px; background: rgba(59,50,50,.15); border-radius: 999px; overflow: hidden; margin-top: 8px; }
+.bar > span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #743A3A, var(--red)); transition: width .4s ease; }
 .stats { display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
 .chip {
-  background: rgba(255,255,255,.12);
-  border: 1px solid rgba(255,255,255,.3);
+  background: rgba(59,50,50,.08);
+  border: 1px solid rgba(59,50,50,.25);
   border-radius: 999px;
   padding: 6px 14px;
   font-weight: 700;
@@ -160,7 +159,7 @@ h1 .par { display: block; font-size: .55em; color: var(--gold-pale); letter-spac
 }
 
 .chip.timer {
-  background: var(--gold); color: #3B0A0A; border-color: transparent;
+  background: #743A3A; color: #FBF5E8; border-color: transparent;
   font-size: 1.25rem; font-weight: 900; min-width: 112px; text-align: center;
 }
 .fb-time { font-weight: 800; font-variant-numeric: tabular-nums; }
@@ -271,6 +270,7 @@ td.bad { color: var(--bad); font-weight: 800; }
     <header class="hero">
       <div class="kicker">Grade 11 · ASEAN</div>
       <h1>THAILAND – AN IMPORTANT MEMBER OF ASEAN <span class="par">(ENGLISH QUIZ)</span></h1>
+      <p class="sub">Dành cho học sinh lớp 11 · For Grade 11 students</p>
     </header>
 
     <div class="card">
@@ -684,5 +684,3 @@ showScreen("start");
 </script>
 </body>
 </html>
-
-</body></html>
