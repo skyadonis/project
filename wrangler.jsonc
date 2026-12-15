@@ -1,0 +1,20 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "thailand-asean-quiz",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-10-01",
+	"assets": {
+		"directory": "./public",
+		"run_worker_first": [
+			"/api/*"
+		]
+	},
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "quiz-scores",
+			"database_id": "107d3573-ee51-4044-8dd0-59a8e4b85d9f",
+			"migrations_dir": "migrations"
+		}
+	]
+}
