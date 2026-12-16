@@ -404,9 +404,7 @@ kbd {
 .review .rt small { display: block; font-family: var(--body); color: var(--jade); font-size: .78rem; }
 .review li.bad .rt small { color: var(--muted); }
 
-.save-form { display: grid; gap: 0; }
-.save-form .row2 { display: grid; grid-template-columns: 1.4fr 1fr; gap: 10px; }
-.form-msg { min-height: 1.4em; font-size: .92rem; font-weight: 700; margin: 8px 0 0; }
+.form-msg { min-height: 1.4em; font-size: .92rem; font-weight: 700; margin: 0 0 12px; color: #CDB9A3; }
 .form-msg.err { color: #FF9AA8; }
 .form-msg.ok { color: #7FE0B0; }
 .rank-banner {
@@ -479,7 +477,6 @@ kbd {
   .opts { grid-template-columns: 1fr; }
   .res-head { grid-template-columns: 1fr; justify-items: center; text-align: center; }
   .res-title p { margin-inline: auto; }
-  .save-form .row2 { grid-template-columns: 1fr; }
   .lb li { grid-template-columns: 44px 1fr auto; }
   .lb .tm { grid-column: 2 / -1; text-align: left; }
   .lb .tm small { display: inline; margin-left: 6px; }
@@ -543,7 +540,7 @@ kbd {
           <span class="big gold-text">Thailand</span>
           <span class="line">an important member of <b>ASEAN</b></span>
         </h1>
-        <p class="lead">Mười câu hỏi về xứ sở Chùa Vàng. Trả lời đúng và thật nhanh để nhận điểm thưởng tốc độ, giữ chuỗi đúng liên tiếp và leo lên bảng xếp hạng của lớp.</p>
+        <p class="lead">Mười câu hỏi về xứ sở Chùa Vàng. Trả lời đúng và thật nhanh để nhận điểm thưởng tốc độ, giữ chuỗi đúng liên tiếp và tự động ghi danh lên bảng xếp hạng của lớp.</p>
         <div class="facts">
           <div><b>10</b><span>Câu hỏi · Questions</span></div>
           <div><b>0.01s</b><span>Bấm giờ · Timing</span></div>
@@ -642,15 +639,16 @@ kbd {
 
       <form class="card-dark player" id="player-form" autocomplete="off" novalidate>
         <h2>Sẵn sàng chưa?</h2>
-        <p>Nhập tên để lưu kết quả lên bảng xếp hạng. Có thể bỏ trống và nhập sau.</p>
+        <p>Nhập tên và lớp trước khi bắt đầu để hệ thống tự động lưu điểm lên bảng xếp hạng.</p>
         <div class="field">
           <label for="p-name">Tên của bạn · Name</label>
-          <input id="p-name" name="name" maxlength="24" placeholder="VD: Minh Thư" enterkeyhint="go">
+          <input id="p-name" name="name" maxlength="24" placeholder="VD: Minh Thư" enterkeyhint="go" required>
         </div>
         <div class="field">
           <label for="p-class">Lớp · Class</label>
           <input id="p-class" name="class" maxlength="20" placeholder="VD: 11A3" enterkeyhint="go">
         </div>
+        <p class="form-msg" id="start-msg" role="status" style="margin:0 0 8px;min-height:1.2em"></p>
         <button id="start-btn" class="btn btn-gold btn-lg" type="submit"><svg><use href="#i-play"/></svg>Bắt đầu · Start</button>
         <button id="board-btn" class="btn btn-ghost sub-link" type="button"><svg><use href="#i-trophy"/></svg>Xem bảng xếp hạng</button>
         <div class="kbd-hint">Chọn đáp án bằng <kbd>A</kbd><kbd>B</kbd><kbd>C</kbd><kbd>D</kbd> · Tiếp tục bằng <kbd>Enter</kbd></div>
@@ -739,14 +737,7 @@ kbd {
           <b class="gold-text" id="rank-num">#1</b>
           <span id="rank-text"></span>
         </div>
-        <form class="save-form" id="save-form" novalidate>
-          <div class="row2">
-            <div class="field"><label for="s-name">Tên · Name</label><input id="s-name" maxlength="24" placeholder="Tên của bạn" required></div>
-            <div class="field"><label for="s-class">Lớp · Class</label><input id="s-class" maxlength="20" placeholder="11A3"></div>
-          </div>
-          <button class="btn btn-gold" id="save-btn" type="submit"><svg><use href="#i-trophy"/></svg>Lưu kết quả · Save score</button>
-          <p class="form-msg" id="save-msg" role="status"></p>
-        </form>
+        <p class="form-msg" id="save-msg" role="status"></p>
         <ol class="lb compact" id="mini-board"></ol>
         <button class="btn btn-ghost" id="full-board-btn" type="button" style="width:100%;margin-top:14px">Xem toàn bộ bảng xếp hạng</button>
       </div>
@@ -1026,7 +1017,7 @@ function stepConfetti() {
 const S = {
   screen: "start", deck: [], idx: 0, answers: [], locked: false, optBtns: [],
   leaves: 0, away: false, done: false, points: 0, streak: 0, bestStreak: 0,
-  saved: null, player: { name: "", cls: "" }
+  saved: null, saving: false, player: { name: "", cls: "" }
 };
 
 function showScreen(name) {
@@ -1037,12 +1028,20 @@ function showScreen(name) {
 
 /* ================= GAME FLOW ================= */
 function startGame() {
+  const rawName = $("p-name").value.trim();
+  if (!rawName) {
+    $("start-msg").textContent = "Vui lòng nhập tên của bạn trước khi bắt đầu nhé!";
+    $("start-msg").className = "form-msg err";
+    $("p-name").focus();
+    return;
+  }
+  $("start-msg").textContent = "";
   ac();
-  S.player.name = $("p-name").value.trim();
+  S.player.name = rawName;
   S.player.cls = $("p-class").value.trim();
   store.set("quiz-name", S.player.name);
   store.set("quiz-class", S.player.cls);
-  Object.assign(S, { deck: buildDeck(), idx: 0, answers: [], leaves: 0, done: false, points: 0, streak: 0, bestStreak: 0, saved: null, away: false });
+  Object.assign(S, { deck: buildDeck(), idx: 0, answers: [], leaves: 0, done: false, points: 0, streak: 0, bestStreak: 0, saved: null, saving: false, away: false });
   $("points").textContent = "0";
   $("streak").textContent = "0";
   $("streak-pill").classList.remove("hot");
@@ -1239,20 +1238,15 @@ function finish() {
     list.append(li);
   });
 
-  $("s-name").value = S.player.name;
-  $("s-class").value = S.player.cls;
-  $("save-form").hidden = false;
-  $("save-btn").disabled = false;
-  $("save-msg").textContent = "";
-  $("save-msg").className = "form-msg";
   $("rank-banner").hidden = true;
-  loadBoard($("mini-board"), { limit: 5, compact: true });
+  autoSaveScore();
 
   sndFanfare();
   if (correct >= 8) {
     setTimeout(() => { confetti(innerWidth * .25, innerHeight * .35, 120, 1.1); confetti(innerWidth * .75, innerHeight * .35, 120, 1.1); }, 350);
   }
 }
+
 /* ================= LEADERBOARD ================= */
 let boardReq = 0;
 function emptyState(title, text) {
@@ -1303,16 +1297,14 @@ function renderBoard(target, rows) {
   });
 }
 
-async function saveScore(e) {
-  e.preventDefault();
-  if (S.saved) return;
-  const name = $("s-name").value.trim();
-  const className = $("s-class").value.trim();
+async function autoSaveScore() {
+  if (S.saved || S.saving) return;
+  S.saving = true;
+  const name = S.player.name || "Ẩn danh";
+  const className = S.player.cls;
   const msg = $("save-msg");
-  if (!name) { msg.textContent = "Hãy nhập tên trước khi lưu nhé."; msg.className = "form-msg err"; $("s-name").focus(); return; }
-  const btn = $("save-btn");
-  btn.disabled = true;
-  msg.textContent = "Đang lưu…"; msg.className = "form-msg";
+  msg.textContent = "Đang tự động lưu kết quả lên bảng xếp hạng…";
+  msg.className = "form-msg";
   const correct = S.answers.filter(a => a.correct).length;
   const totalTime = S.answers.reduce((s, a) => s + a.time, 0);
   try {
@@ -1322,21 +1314,19 @@ async function saveScore(e) {
       body: JSON.stringify({ name, className, correct, points: S.points, totalTime, bestStreak: S.bestStreak, leaves: S.leaves })
     });
     const data = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(data.error || "Không lưu được, thử lại nhé.");
+    if (!res.ok) throw new Error(data.error || "Không lưu được kết quả.");
     S.saved = data.entry;
-    S.player.name = name; S.player.cls = className;
-    store.set("quiz-name", name); store.set("quiz-class", className);
-    $("p-name").value = name; $("p-class").value = className;
-    $("save-form").hidden = true;
+    msg.textContent = "";
     $("rank-banner").hidden = false;
     $("rank-num").textContent = `#${data.rank}`;
-    $("rank-text").textContent = `${name}, bạn đứng hạng ${data.rank} trên tổng số ${data.total} lượt chơi!`;
+    $("rank-text").textContent = `${name}, kết quả đã được tự động lưu! Bạn đứng hạng ${data.rank}/${data.total}.`;
     if (data.rank <= 3) { confetti(innerWidth / 2, innerHeight * .4, 160, 1.2); sndFanfare(); }
-    loadBoard($("mini-board"), { limit: 5, compact: true });
   } catch (err) {
-    msg.textContent = err.message || "Không lưu được, thử lại nhé.";
+    msg.textContent = err.message || "Không thể tự động lưu điểm, kiểm tra kết nối mạng nhé.";
     msg.className = "form-msg err";
-    btn.disabled = false;
+  } finally {
+    S.saving = false;
+    loadBoard($("mini-board"), { limit: 5, compact: true });
   }
 }
 
@@ -1371,7 +1361,11 @@ $("player-form").addEventListener("submit", e => { e.preventDefault(); startGame
 $("replay-btn").addEventListener("click", startGame);
 $("home-btn").addEventListener("click", () => showScreen("start"));
 $("board-home").addEventListener("click", () => showScreen("start"));
-$("board-play").addEventListener("click", () => { if (!$("p-name").value && S.player.name) $("p-name").value = S.player.name; startGame(); });
+$("board-play").addEventListener("click", () => {
+  if (!$("p-name").value && S.player.name) $("p-name").value = S.player.name;
+  if (!$("p-name").value.trim()) { showScreen("start"); $("p-name").focus(); return; }
+  startGame();
+});
 $("board-btn").addEventListener("click", () => { if (!$("f-class").value) $("f-class").value = $("p-class").value.trim(); openBoard(); });
 $("board-nav").addEventListener("click", () => {
   if (S.screen === "quiz" && !S.done && !confirm("Rời bài làm để xem bảng xếp hạng? Tiến trình hiện tại sẽ bị huỷ.")) return;
@@ -1379,7 +1373,6 @@ $("board-nav").addEventListener("click", () => {
 });
 $("full-board-btn").addEventListener("click", () => { $("f-class").value = S.player.cls; openBoard(); });
 $("filter-form").addEventListener("submit", e => { e.preventDefault(); openBoard(); });
-$("save-form").addEventListener("submit", saveScore);
 $("next-btn").addEventListener("click", next);
 $("sound-btn").addEventListener("click", () => { setSound(!SOUND.on); if (SOUND.on) { ac(); sndClick(); } });
 $("fs-btn").addEventListener("click", () => {
